@@ -1,7 +1,6 @@
 function out = morph_erode(bw, se)
-%MORPH_ERODE Erode a binary image with a structuring element.
-%   out = morph_erode(bw, se)
-%   A pixel is 1 in the output only if ALL pixels under the SE are 1.
+% Erode a binary image with a structuring element.
+%   A pixel is 1 in the output only if all of the pixels under the SE are 1.
 
     [rows, cols] = size(bw);
     [se_h, se_w] = size(se);

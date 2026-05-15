@@ -1,9 +1,5 @@
 function [label_map, num_labels] = connected_components(bw)
-%CONNECTED_COMPONENTS 8-connected component labeling using BFS.
-%   [label_map, num_labels] = connected_components(bw)
-%   bw         - binary image (logical or 0/1)
-%   label_map  - matrix of same size with integer labels (0 = background)
-%   num_labels - total number of connected components found
+% 8-connected component labeling using BFS.
 
     [rows, cols] = size(bw);
     label_map = zeros(rows, cols);

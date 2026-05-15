@@ -1,6 +1,5 @@
 function iou = compute_iou(predicted, ground_truth)
-%COMPUTE_IOU Pixel-level Intersection over Union.
-%   iou = compute_iou(predicted, ground_truth)
+% Pixel-level Intersection over Union.
 %   Both inputs should be binary (logical or 0/1) of the same size.
 
     pred = predicted > 0;

@@ -1,11 +1,6 @@
 function [bw, threshold] = otsu_threshold(img)
-%OTSU_THRESHOLD Compute optimal threshold using Otsu's method.
-%   [bw, threshold] = otsu_threshold(img)
-%   Maximizes inter-class variance to find the best threshold separating
-%   foreground and background.
-%   img       - 2D grayscale image in [0,1] (double)
-%   bw        - binary image (logical)
-%   threshold - optimal threshold value in [0,1]
+% Compute optimal threshold using Otsu's method.
+%   Maximizes inter-class variance to find the best threshold separating foreground and background.
 
     num_bins = 256;
     [rows, cols] = size(img);

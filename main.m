@@ -1,11 +1,4 @@
 function main(image_dir)
-%MAIN Entry point for breast ultrasound lesion segmentation.
-%   main()             - processes images in the default 'Images' folder
-%   main('path/dir')   - processes images in the specified directory
-%
-%   Reads all Test_Image_*.png files, segments lesions, saves results as
-%   result_*.png, and computes IoU against ground truth masks if available.
-
     if nargin < 1
         image_dir = 'Images';
     end
@@ -16,18 +9,24 @@ function main(image_dir)
         return;
     end
 
-    % Tuned parameters
+    % Base parameters (tuned for 128x128 reference images).
+    % segment_lesion.m automatically scales spatial parameters proportionally.
     params = struct();
+    params.ref_size        = 128;
     params.median_size     = 5;
     params.gauss_sigma     = 1.0;
     params.local_win       = 31;
-    params.adapt_alpha     = 0.80;
-    params.se_radius_open  = 3;
-    params.se_radius_close = 4;
+    params.adapt_alpha     = 0.77;
+    params.se_radius_open  = 2;
+    params.se_radius_close = 3;
     params.smooth_sigma    = 1.5;
-    params.grow_alpha      = 0.92;
-    params.grow_iters      = 2;
-    params.grow_max_frac   = 0.15;
+    params.grow_alpha      = 0.94;
+
+    params.grow_iters      = 3;
+    params.grow_max_frac   = 0.32;
+    params.overseg_frac    = 0.25;
+    params.reconstruct_radius = 2;
+    params.he_local_beta   = 1.06;
 
     num_images = length(listing);
     iou_values = zeros(1, num_images);

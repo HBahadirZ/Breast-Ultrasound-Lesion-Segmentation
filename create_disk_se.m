@@ -1,7 +1,5 @@
 function se = create_disk_se(radius)
-%CREATE_DISK_SE Create a disk-shaped binary structuring element.
-%   se = create_disk_se(radius)
-%   radius - radius of the disk in pixels (default 5)
+% Create a disk-shaped binary structuring element.
 
     if nargin < 1, radius = 5; end
 

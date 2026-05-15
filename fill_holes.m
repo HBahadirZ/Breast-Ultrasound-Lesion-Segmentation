@@ -1,5 +1,5 @@
 function filled = fill_holes(bw)
-%FILL_HOLES Fill holes in a binary image using border flood fill.
+% Fill holes in a binary image using border flood fill.
 %   Flood-fills from all border pixels on the inverted mask.
 %   Anything not reached by the flood fill is a hole and gets filled.
 

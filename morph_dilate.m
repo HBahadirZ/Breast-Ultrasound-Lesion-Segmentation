@@ -1,7 +1,6 @@
 function out = morph_dilate(bw, se)
-%MORPH_DILATE Dilate a binary image with a structuring element.
-%   out = morph_dilate(bw, se)
-%   A pixel is 1 in the output if ANY pixel under the SE is 1.
+% Dilate a binary image with a structuring element.
+%   A pixel is 1 in the output if any of the pixels under the SE is 1.
 
     [rows, cols] = size(bw);
     [se_h, se_w] = size(se);
